@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061224;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #112C52;
+  --color-navy-700: #183C6E;
+
+  --color-royal-800: #1E3A8A;
+  --color-royal-700: #1E40AF;
+  --color-royal-600: #1D4ED8;
+  --color-royal-500: #2563EB;
+  --color-royal-100: #DBEAFE;
+  --color-royal-50: #EFF6FF;
+
+  --color-canvas: #F3F6FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F8FAFC;
+  --color-line: #E2E8F0;
+  --color-line-strong: #CBD5E1;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* Consistent accessible keyboard focus rings across all interactive controls */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 1px;
+  }
+
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+
+  /* Keep numeric data cleanly aligned in tables, cards, and forms */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Refined smooth form field defaults without breaking existing utility classes */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="tel"],
+  select,
+  textarea {
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  /* Subtle sticky table row hover legibility */
+  table tbody tr {
+    transition: background-color 120ms ease;
+  }
+}
+
+/* Custom thin scrollbars suited for dense ERP sidebar and wide data grids */
+.erp-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.erp-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.erp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.erp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+.erp-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+.erp-scroll-dark {
+  -webkit-overflow-scrolling: touch;
+}
+
+.erp-scroll-dark::-webkit-scrollbar {
+  width: 5px;
+}
+
+.erp-scroll-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.erp-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+.erp-scroll-dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+/* Horizontal table overflow helper for touch devices */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle modal entrance (compositor-only, fast 160ms settle) */
+@keyframes erp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.erp-modal-panel {
+  animation: erp-modal-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dedicated native browser print root (hidden on screen, sole output during print) */
+#erp-print-root {
+  display: none;
+}
+
+/* Native browser printing — supports any PC printer, A4/A5/Letter/Thermal, portrait/landscape */
+@page {
+  margin: 10mm;
+}
+
+@page thermal {
+  margin: 3mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html[data-printing="true"] body > :not(#erp-print-root) {
+    display: none !important;
+  }
+
+  html[data-printing="true"] #erp-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .print-standard-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tfoot {
+    display: table-row-group;
+  }
+
+  .print-table tr,
+  .print-standard-page footer,
+  .print-standard-page header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-thermal-page {
+    page: thermal;
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .thermal-slip-print {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

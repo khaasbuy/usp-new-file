@@ -1,0 +1,17 @@
+# US PRINTINGS ERP — Runtime Dependencies Notice
+# ------------------------------------------------------------------
+# This application is built with Node.js 22+, TypeScript, Express,
+# SQLite (built-in node:sqlite WAL engine), React 19, Vite, Tailwind CSS,
+# jsPDF + jspdf-autotable, Recharts, and SheetJS (xlsx).
+#
+# It is NOT a Python desktop package, so there are no pip requirements
+# to install. All runtime dependencies are declared in package.json.
+#
+# To install dependencies on Windows 10/11 or Linux:
+#   npm install
+#   npm run build
+#   npx tsx scripts/init-db.ts
+#   npx tsx server.ts
+#
+# Optional Windows standalone EXE packaging cannot be compiled from this
+# Linux container (see FINAL_TEST_REPORT.md and INSTALLATION.md).

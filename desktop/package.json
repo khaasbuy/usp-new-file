@@ -1,0 +1,17 @@
+{
+  "name": "us-printings-erp-desktop",
+  "productName": "US PRINTINGS ERP",
+  "version": "3.0.0",
+  "description": "US PRINTINGS ERP - Portable Windows Desktop Application (Electron + Bundled Node.js 22 Sidecar)",
+  "main": "main.cjs",
+  "private": true,
+  "author": "US PRINTINGS",
+  "scripts": {
+    "start": "electron .",
+    "dist:win-dir": "electron-builder --win dir --x64 --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12"
+  }
+}

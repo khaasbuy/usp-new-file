@@ -1,0 +1,26 @@
+appId: com.usprintings.erp
+productName: US_PRINTINGS_ERP
+copyright: Copyright (c) US PRINTINGS
+directories:
+  output: ../US_PRINTINGS_ERP_PORTABLE_BUILD
+files:
+  - main.cjs
+  - preload.cjs
+  - package.json
+asar: true
+win:
+  executableName: US_PRINTINGS_ERP
+  target:
+    - target: dir
+      arch:
+        - x64
+  signAndEditExecutable: false
+extraResources:
+  - from: stage/runtime
+    to: runtime
+  - from: stage/app-server
+    to: app-server
+  - from: stage/seed-db
+    to: seed-db
+  - from: README.txt
+    to: README.txt

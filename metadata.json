@@ -1,0 +1,6 @@
+{
+  "name": "US Printings — Printing Press Management System",
+  "description": "Commercial printing press ERP system with live financial dashboard, customer CRM and profiles, master data management, job orders, invoicing, payments, ledger, and SQLite persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
